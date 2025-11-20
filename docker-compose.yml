@@ -1,0 +1,48 @@
+services:
+  react_prime_flix:
+    build: .
+    container_name: react_prime_flix
+    ports:
+      - "7004:3000"
+    volumes:
+      - ./:/app:delegated
+      - /app/node_modules
+    networks:
+      - react_appnet
+    # environment:
+    #   - NODE_ENV=development
+    #   - DB_HOST=tasklist_db
+    #   - DB_PORT=5432
+    #   - DB_NAME=tasklist
+    #   - DB_USER=postgres
+    #   - DB_PASSWORD=postgres123
+    #   - CHOKIDAR_USEPOLLING=true
+    # depends_on:
+    #   tasklist_db:
+    #     condition: service_healthy
+    # command: yarn dev
+    command: npm start
+
+  # tasklist_db:
+  #   image: postgres:15-alpine
+  #   container_name: tasklist_db
+  #   restart: unless-stopped
+  #   environment:
+  #     POSTGRES_USER: postgres
+  #     POSTGRES_PASSWORD: postgres123
+  #     POSTGRES_DB: tasklist
+  #   ports:
+  #     - "5433:5432"
+  #   volumes:
+  #     - ./config_docker/postgres_data:/var/lib/postgresql/data
+  #   networks:
+  #     - react_appnet
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U postgres"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+
+networks:
+  react_appnet:
+    external: false
